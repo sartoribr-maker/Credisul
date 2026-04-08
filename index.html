@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    color: #1a2e3b;
+    background: #fff;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 13mm 13mm 10mm;
+    page-break-after: always;
+    position: relative;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    display: flex; align-items: stretch;
+    margin-bottom: 12px; border-radius: 4px;
+    overflow: hidden; background: #0D2B55;
+  }
+  .page-header .accent-bar { width: 7px; background: #00A8A8; flex-shrink: 0; }
+  .page-header .header-text { padding: 9px 14px; flex: 1; }
+  .page-header .header-text .tag {
+    font-size: 8px; font-weight: 700; letter-spacing: 2px;
+    color: #00A8A8; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .page-header h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px; color: #fff; font-weight: 700; line-height: 1.2;
+  }
+  .page-header .subtitle { font-size: 10px; color: #8FCFCF; margin-top: 2px; }
+  .page-header .badge {
+    background: #00A8A8; color: #fff; font-weight: 700; font-size: 11px;
+    padding: 0 16px; display: flex; align-items: center; justify-content: center;
+    min-width: 72px; text-align: center; line-height: 1.4;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 8.5px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: #00A8A8; margin: 12px 0 5px;
+  }
+
+  /* ── FÓRMULA PCEA ── */
+  .pcea-grid {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-bottom: 2px;
+  }
+  .pcea-card { border-radius: 3px; overflow: hidden; }
+  .pcea-card .ph {
+    padding: 6px 9px; font-weight: 700; font-size: 12px;
+    color: #0D2B55; display: flex; align-items: center; gap: 5px;
+  }
+  .pcea-card .ph .ltr {
+    font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; font-weight: 700;
+  }
+  .pcea-card .pb {
+    background: #0A3D5C; padding: 7px 9px; color: #E8F8F8; font-size: 10.5px; min-height: 58px;
+  }
+  .teal .ph { background: #00A8A8; }
+  .yellow .ph { background: #FFD166; }
+
+  /* ── ACTIVITY CARD ── */
+  .act { border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+  .act .act-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 13px; color: #fff;
+  }
+  .act .act-head.navy { background: #0D2B55; }
+  .act .act-head.teal { background: #00A8A8; }
+  .act .act-head.dkblue { background: #007A7A; }
+  .act .act-head .num {
+    font-size: 20px; font-weight: 700; font-family: 'Source Serif 4', Georgia, serif;
+    background: rgba(255,255,255,0.15); border-radius: 3px;
+    width: 34px; height: 34px; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .act .act-head .info .ttl { font-weight: 700; font-size: 13.5px; }
+  .act .act-head .info .meta { font-size: 10px; opacity: 0.75; margin-top: 1px; }
+  .act .act-body { background: #F4F7F9; padding: 10px 13px; }
+
+  /* ── SCENARIO ── */
+  .scenario {
+    background: #0D2B55; color: #D6F4F2; border-radius: 3px;
+    padding: 7px 11px; font-size: 11.5px; margin-bottom: 8px; font-style: italic;
+    border-left: 4px solid #00A8A8;
+  }
+  .scenario .sc-label {
+    color: #FFD166; font-style: normal; font-weight: 700;
+    font-size: 8.5px; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px;
+  }
+
+  /* ── PROMPT BUILDER ── */
+  .prompt-builder { background: #fff; border-radius: 3px; border: 1px solid #DDE8EF; padding: 10px 12px; margin-bottom: 8px; }
+  .prompt-builder .pb-lbl { font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8396A8; margin-bottom: 6px; }
+  .pb-row {
+    display: flex; align-items: flex-start; gap: 0;
+    border-left: 3px solid #00A8A8; margin-bottom: 6px; background: #F4F7F9;
+  }
+  .pb-row.yellow-l { border-left-color: #FFD166; }
+  .pb-row .pb-badge {
+    background: #00A8A8; color: #0D2B55; font-weight: 700;
+    font-size: 14px; font-family: 'Source Serif 4', Georgia, serif;
+    padding: 6px 9px; flex-shrink: 0;
+  }
+  .pb-row.yellow-l .pb-badge { background: #FFD166; }
+  .pb-row .pb-inner { padding: 6px 10px; flex: 1; }
+  .pb-row .pb-inner strong { display: block; font-size: 10px; color: #0D2B55; margin-bottom: 3px; }
+  .write-line {
+    border: none; border-bottom: 1px solid #C8D8E4;
+    width: 100%; height: 16px; background: transparent; display: block;
+    font-family: inherit; font-size: 11px;
+  }
+
+  /* ── STEPS LIST ── */
+  .steps { list-style: none; }
+  .steps li {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 5px 0; border-bottom: 1px solid #DDE8EF;
+    font-size: 11.5px; color: #3A4D5C;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps .sn {
+    background: #00A8A8; color: #fff; font-weight: 700;
+    min-width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9.5px; flex-shrink: 0; margin-top: 2px;
+  }
+  .steps.dark .sn { background: #0D2B55; }
+
+  /* ── WRITE AREAS ── */
+  .write-area {
+    border: 1px dashed #C8D8E4; background: #fff;
+    border-radius: 3px; min-height: 46px; width: 100%; padding: 5px 8px; margin-top: 3px;
+  }
+  .write-lines .wl { border: none; border-bottom: 1px solid #DDE8EF; width: 100%; height: 20px; display: block; background: transparent; margin-bottom: 2px; font-family: inherit; }
+
+  /* ── PROMPT BOX (dark) ── */
+  .prompt-box {
+    background: #0A3D5C; border-radius: 3px; padding: 9px 12px; margin-bottom: 8px;
+    border-left: 4px solid #00A8A8;
+  }
+  .prompt-box .pb-lbl2 { font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #00A8A8; margin-bottom: 5px; }
+  .prompt-box p { font-size: 11px; color: #D6F4F2; line-height: 1.55; font-style: italic; }
+
+  /* ── TWO-COL STEPS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .col-box { background: #fff; border-radius: 3px; border: 1px solid #DDE8EF; padding: 8px 10px; }
+  .col-box .col-ttl { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; }
+  .col-box .col-ttl.teal { color: #00A8A8; }
+  .col-box .col-ttl.navy { color: #0D2B55; }
+
+  /* ── AGENT INSTRUCTION BOX ── */
+  .agent-instr {
+    background: #0A3D5C; border-radius: 3px; padding: 9px 12px; margin-bottom: 8px;
+  }
+  .agent-instr .ai-lbl { font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #00A8A8; margin-bottom: 6px; }
+  .agent-instr .ai-text { font-size: 11px; color: #E8F8F8; line-height: 1.6; }
+  .agent-instr .ai-text .hl { color: #FFD166; font-weight: 700; }
+
+  /* ── TIP / ALERT BARS ── */
+  .tip { background: #D6F4F2; border-left: 3px solid #00A8A8; padding: 6px 11px; font-size: 11px; color: #007A7A; border-radius: 0 3px 3px 0; margin-top: 8px; font-weight: 600; }
+  .alert { background: #FFF3CD; border-left: 3px solid #FFD166; padding: 6px 11px; font-size: 10.5px; color: #7A5800; border-radius: 0 3px 3px 0; margin-top: 8px; font-weight: 600; }
+  .warn { background: #FDECEA; border-left: 3px solid #C0392B; padding: 6px 11px; font-size: 10.5px; color: #7B1E1E; border-radius: 0 3px 3px 0; margin-top: 6px; font-weight: 600; }
+
+  /* ── ETHICS ── */
+  .ethics { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .ethics th { padding: 6px 10px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+  .ethics th.ok { background: #00A8A8; color: #fff; }
+  .ethics th.no { background: #C0392B; color: #fff; }
+  .ethics td { padding: 5px 10px; vertical-align: top; border-bottom: 1px solid #EEF2F5; }
+  .ethics tr:last-child td { border-bottom: none; }
+  .ethics td:first-child { border-right: 1px solid #EEF2F5; }
+  .ok-ic { color: #00A8A8; font-weight: 700; }
+  .no-ic { color: #C0392B; font-weight: 700; }
+
+  /* ── REFLECTION ── */
+  .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ref-box { border: 1px solid #DDE8EF; border-radius: 3px; padding: 8px 10px; background: #fff; }
+  .ref-box .rq { font-weight: 700; font-size: 11.5px; color: #0D2B55; margin-bottom: 5px; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    margin-top: 12px; padding-top: 7px; border-top: 1px solid #DDE8EF;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 9.5px; color: #8396A8;
+  }
+
+  @media print {
+    .page { margin: 0; padding: 11mm 12mm 8mm; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PÁGINA 1 — REFERÊNCIA PCEA + ATIVIDADE 01            -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="accent-bar"></div>
+    <div class="header-text">
+      <div class="tag">Integração de Novos Colaboradores · IA Generativa na Cooperativa · Microsoft Copilot</div>
+      <h1>Ficha de Atividades Práticas</h1>
+      <div class="subtitle">Fórmula PCEA · 3 Atividades · Copilot + Copilot Studio</div>
+    </div>
+    <div class="badge">Ativ.<br>01</div>
+  </div>
+
+  <!-- FÓRMULA PCEA -->
+  <div class="section-label">📐 Referência Rápida — Fórmula PCEA (use em todas as atividades)</div>
+  <div class="pcea-grid">
+    <div class="pcea-card teal">
+      <div class="ph"><span class="ltr">P</span> Perfil</div>
+      <div class="pb">Defina o papel da IA.<br><em>Ex: "Você é um especialista em comunicação cooperativa..."</em></div>
+    </div>
+    <div class="pcea-card yellow">
+      <div class="ph"><span class="ltr">C</span> Contexto</div>
+      <div class="pb">Explique a situação com detalhes.<br><em>Ex: "A AGO acontece em 15 dias..."</em></div>
+    </div>
+    <div class="pcea-card teal">
+      <div class="ph"><span class="ltr">E</span> Ação</div>
+      <div class="pb">Diga o que a IA deve fazer.<br><em>Ex: "Escreva um e-mail formal de convocação..."</em></div>
+    </div>
+    <div class="pcea-card yellow">
+      <div class="ph"><span class="ltr">A</span> Entrega</div>
+      <div class="pb">Especifique formato e tom.<br><em>Ex: "Tom solene, máximo 3 parágrafos."</em></div>
+    </div>
+  </div>
+
+  <!-- ATIVIDADE 01 -->
+  <div class="section-label" style="margin-top:13px;">✏️ Atividade 01 — Comunicado de Assembleia Geral</div>
+
+  <div class="act">
+    <div class="act-head navy">
+      <div class="num">01</div>
+      <div class="info">
+        <div class="ttl">Redigindo o e-mail de convocação da AGO com o Copilot</div>
+        <div class="meta">⏱ 20 minutos · Individual · Microsoft Copilot (copilot.microsoft.com ou Teams)</div>
+      </div>
+    </div>
+    <div class="act-body">
+
+      <div class="scenario">
+        <span class="sc-label">Cenário</span>
+        A Assembleia Geral Ordinária da cooperativa acontecerá em 15 dias. Você precisa criar um e-mail formal convocando os associados, informando data, local, horário e pauta. Deve ser claro, institucional e incentivar a participação.
+      </div>
+
+      <!-- Prompt builder -->
+      <div class="prompt-builder">
+        <div class="pb-lbl">📝 Monte seu prompt usando a Fórmula PCEA — preencha cada campo e junte tudo em um único texto</div>
+
+        <div class="pb-row">
+          <div class="pb-badge">P</div>
+          <div class="pb-inner">
+            <strong>Perfil — Qual papel você dará à IA?</strong>
+            <input class="write-line" type="text" placeholder="Ex: Você é um especialista em comunicação institucional de cooperativas de crédito...">
+          </div>
+        </div>
+
+        <div class="pb-row yellow-l">
+          <div class="pb-badge">C</div>
+          <div class="pb-inner">
+            <strong>Contexto — Qual é a situação? (inclua data, local, pauta que você inventar)</strong>
+            <input class="write-line" type="text" placeholder="Ex: A cooperativa realizará sua AGO no dia __, às __, no auditório da sede. A pauta inclui...">
+          </div>
+        </div>
+
+        <div class="pb-row">
+          <div class="pb-badge">E</div>
+          <div class="pb-inner">
+            <strong>Ação — O que a IA deve fazer?</strong>
+            <input class="write-line" type="text" placeholder="Ex: Escreva um e-mail formal de convocação dirigido aos associados...">
+          </div>
+        </div>
+
+        <div class="pb-row yellow-l">
+          <div class="pb-badge">A</div>
+          <div class="pb-inner">
+            <strong>Entrega — Formato, tom e tamanho?</strong>
+            <input class="write-line" type="text" placeholder="Ex: Tom solene e acolhedor, máximo 3 parágrafos, com assunto de e-mail sugerido...">
+          </div>
+        </div>
+      </div>
+
+      <ul class="steps">
+        <li><span class="sn">1</span> Cole o prompt montado acima no Copilot e execute.</li>
+        <li><span class="sn">2</span> Leia o resultado. O que ficou bom? O que ficou vago ou genérico demais?</li>
+        <li><span class="sn">3</span> Execute um segundo prompt: <em>"Torne o texto mais acolhedor e acrescente um parágrafo reforçando a importância do voto cooperativo."</em></li>
+        <li><span class="sn">4</span> Compare as duas versões e anote abaixo o que melhorou.</li>
+      </ul>
+
+      <div style="margin-top:8px;">
+        <div style="font-size:10.5px;font-weight:700;color:#0D2B55;margin-bottom:3px;">🔍 O que mudou entre a 1ª e a 2ª versão? Que detalhe fez mais diferença?</div>
+        <div class="write-area"></div>
+      </div>
+
+      <div class="tip">💡 Dica: Você pode pedir ao Copilot que gere versões alternativas — "Crie mais 2 versões: uma mais formal e outra mais descontraída."</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>IA Generativa na Cooperativa · Integração de Novos Colaboradores · Microsoft Copilot</span>
+    <span>Página 1 / 3</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PÁGINA 2 — ATIVIDADE 02                              -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="accent-bar"></div>
+    <div class="header-text">
+      <div class="tag">Integração de Novos Colaboradores · IA Generativa na Cooperativa · Microsoft Copilot</div>
+      <h1>Atividade 02 — Analisando Inadimplência e Propondo Ações</h1>
+      <div class="subtitle">Duplas · 25 minutos · Microsoft Copilot com dados simulados</div>
+    </div>
+    <div class="badge">Ativ.<br>02</div>
+  </div>
+
+  <div class="act">
+    <div class="act-head teal">
+      <div class="num">02</div>
+      <div class="info">
+        <div class="ttl">Usando o Copilot como assistente de análise de crédito</div>
+        <div class="meta">⏱ 25 minutos · Duplas · Microsoft Copilot — nunca insira dados reais de associados</div>
+      </div>
+    </div>
+    <div class="act-body">
+
+      <div class="scenario">
+        <span class="sc-label">Cenário</span>
+        O gerente de crédito precisa de apoio para entender o perfil de inadimplência da carteira e propor ações de recuperação diferenciadas. Você usará o Copilot como assistente de análise — com dados fictícios e simulados.
+      </div>
+
+      <!-- Prompt base -->
+      <div class="prompt-box">
+        <div class="pb-lbl2">📋 Prompt Base — Cole exatamente esse texto no Copilot (Passo 1)</div>
+        <p>"Você é um analista de crédito de uma cooperativa de crédito. Temos 320 associados com parcelas em atraso: 60% entre 1 e 30 dias, 25% entre 31 e 90 dias, e 15% acima de 90 dias. Com base nesse perfil, sugira 3 estratégias de recuperação diferenciadas por faixa de atraso, com tom e abordagem adequados para cada grupo."</p>
+      </div>
+
+      <ul class="steps">
+        <li><span class="sn">1</span> Cole o prompt acima no Copilot e leia as 3 estratégias geradas.</li>
+        <li><span class="sn">2</span> Escolha a estratégia da faixa de <strong>1 a 30 dias</strong> e peça: <em>"Agora detalhe essa estratégia com um modelo de mensagem de WhatsApp para o associado."</em></li>
+        <li><span class="sn">3</span> Refine o tom: <em>"Ajuste a mensagem para um tom mais empático, considerando que o associado pode estar passando por dificuldades financeiras."</em></li>
+        <li><span class="sn">4</span> Compare a mensagem original com a refinada. Qual você usaria? Por quê?</li>
+      </ul>
+
+      <div style="margin-top:10px;">
+        <div style="font-size:10.5px;font-weight:700;color:#0D2B55;margin-bottom:4px;">📝 Estratégia que sua dupla escolheu e por quê:</div>
+        <div class="write-area" style="min-height:40px;"></div>
+      </div>
+
+      <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <div style="font-size:10.5px;font-weight:700;color:#0D2B55;margin-bottom:3px;">✉️ Mensagem original (copie o trecho principal):</div>
+          <div class="write-area" style="min-height:52px;"></div>
+        </div>
+        <div>
+          <div style="font-size:10.5px;font-weight:700;color:#0D2B55;margin-bottom:3px;">💬 Mensagem refinada (copie o trecho principal):</div>
+          <div class="write-area" style="min-height:52px;"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <div style="font-size:10.5px;font-weight:700;color:#0D2B55;margin-bottom:3px;">🔍 O que mudou com o refinamento? O que ficou melhor?</div>
+        <div class="write-area" style="min-height:36px;"></div>
+      </div>
+
+      <div class="warn">🔒 Nunca insira CPF, nome real, saldo ou dados pessoais de associados em prompts de IA. Use sempre dados fictícios ou generalizados.</div>
+
+      <!-- Bônus -->
+      <div style="margin-top:10px;background:#fff;border:1px solid #DDE8EF;border-radius:3px;padding:8px 11px;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#007A7A;margin-bottom:5px;">⚡ Desafio extra — se sobrar tempo</div>
+        <p style="font-size:11.5px;color:#3A4D5C;">Peça ao Copilot: <em>"Agora crie uma estratégia específica para a faixa acima de 90 dias, com abordagem mais formal e que mencione a possibilidade de renegociação."</em> Compare com a resposta anterior e anote as diferenças.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>IA Generativa na Cooperativa · Integração de Novos Colaboradores · Microsoft Copilot</span>
+    <span>Página 2 / 3</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PÁGINA 3 — ATIVIDADE 03 + ÉTICA + REFLEXÃO           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="accent-bar" style="background:#007A7A;"></div>
+    <div class="header-text">
+      <div class="tag">Integração de Novos Colaboradores · IA Generativa na Cooperativa · Copilot Studio</div>
+      <h1>Atividade 03 — Crie o Agente "Coopera Atende"</h1>
+      <div class="subtitle">Duplas · 30 minutos · copilot.microsoft.com/studio</div>
+    </div>
+    <div class="badge" style="background:#007A7A;">Ativ.<br>03</div>
+  </div>
+
+  <div class="act">
+    <div class="act-head dkblue">
+      <div class="num">03</div>
+      <div class="info">
+        <div class="ttl">Configurar o agente "Coopera Atende" no Copilot Studio</div>
+        <div class="meta">⏱ 30 minutos · Duplas · Apresentação final de 5 min/dupla</div>
+      </div>
+    </div>
+    <div class="act-body">
+
+      <div class="scenario">
+        <span class="sc-label">Missão</span>
+        Configurar o agente <strong style="color:#FFD166;">"Coopera Atende"</strong> — um assistente virtual que responde dúvidas frequentes de associados sobre produtos, serviços e canais digitais da cooperativa, de forma cordial e em linguagem simples.
+      </div>
+
+      <!-- Two-column: instructions + steps -->
+      <div class="two-col">
+        <div class="agent-instr">
+          <div class="ai-lbl">📋 Texto de Instruções — Cole no campo "Instruções" do agente</div>
+          <div class="ai-text">Você é o <span class="hl">Coopera Atende</span>, assistente virtual da cooperativa. Sua missão é orientar associados com clareza, cordialidade e linguagem simples. Responda sobre produtos (conta, crédito, cartão, investimento), canais digitais e tarifas. Se não souber a resposta, diga honestamente e indique que a agência pode ajudar. Nunca invente taxas ou saldos. Inicie sempre cumprimentando o associado.</div>
+        </div>
+        <div class="col-box">
+          <div class="col-ttl teal">Passos de configuração</div>
+          <ul class="steps dark" style="font-size:11px;">
+            <li><span class="sn" style="background:#007A7A;">1</span> Acesse o Copilot Studio e clique em "Criar agente"</li>
+            <li><span class="sn" style="background:#007A7A;">2</span> Nome: <strong>Coopera Atende</strong> · escolha um ícone</li>
+            <li><span class="sn" style="background:#007A7A;">3</span> Cole o texto de Instruções ao lado</li>
+            <li><span class="sn" style="background:#007A7A;">4</span> Tom de voz: <em>cordial, simples e cooperativista</em></li>
+            <li><span class="sn" style="background:#007A7A;">5</span> Adicione 3 perguntas frequentes (veja abaixo)</li>
+            <li><span class="sn" style="background:#007A7A;">6</span> Teste: <em>"Quais são as vantagens de ser associado?"</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FAQ fields -->
+      <div style="background:#fff;border:1px solid #DDE8EF;border-radius:3px;padding:8px 11px;margin-bottom:8px;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#007A7A;margin-bottom:6px;">💬 3 Perguntas Frequentes que você cadastrou no agente:</div>
+        <div class="write-lines">
+          <input class="wl" type="text" placeholder="1. Ex: Como faço para solicitar um empréstimo?">
+          <input class="wl" type="text" placeholder="2. Ex: Qual é a taxa de manutenção da minha conta?">
+          <input class="wl" type="text" placeholder="3. Ex: Como acesso o aplicativo da cooperativa?">
+        </div>
+      </div>
+
+      <!-- Test result -->
+      <div style="margin-bottom:8px;">
+        <div style="font-size:10.5px;font-weight:700;color:#0D2B55;margin-bottom:3px;">🎯 Resultado do teste — Como o Coopera Atende respondeu à pergunta de teste?</div>
+        <div class="write-area" style="min-height:40px;"></div>
+      </div>
+
+      <div class="tip">🎤 Apresentação final (5 min/dupla): mostre o agente funcionando · qual pergunta respondeu melhor? · o que você mudaria nas instruções?</div>
+    </div>
+  </div>
+
+  <!-- ÉTICA -->
+  <div class="section-label" style="margin-top:10px;">⚖️ Referência — Uso Responsável da IA na Cooperativa</div>
+  <table class="ethics">
+    <thead>
+      <tr>
+        <th class="ok" style="width:50%;">✅ Pode e deve</th>
+        <th class="no" style="width:50%;">🚫 Evite e nunca faça</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="ok-ic">✓</span> Usar para acelerar tarefas repetitivas</td>
+        <td><span class="no-ic">✗</span> Inserir CPF, nome ou dados de associados no prompt</td>
+      </tr>
+      <tr>
+        <td><span class="ok-ic">✓</span> Revisar sempre o conteúdo antes de publicar ou enviar</td>
+        <td><span class="no-ic">✗</span> Publicar sem revisar — erros são sua responsabilidade</td>
+      </tr>
+      <tr>
+        <td><span class="ok-ic">✓</span> Usar para rascunhos, ideias, análises e pesquisas</td>
+        <td><span class="no-ic">✗</span> Usar para substituir decisões críticas ou jurídicas</td>
+      </tr>
+      <tr>
+        <td><span class="ok-ic">✓</span> Experimentar, errar e aprender — isso faz parte</td>
+        <td><span class="no-ic">✗</span> Confundir velocidade da IA com qualidade do resultado</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- REFLEXÃO -->
+  <div class="section-label" style="margin-top:10px;">💬 Reflexão Final — Leve para o seu trabalho</div>
+  <div class="ref-grid">
+    <div class="ref-box">
+      <div class="rq">1. Qual tarefa do meu dia a dia eu poderia resolver com o Copilot ainda essa semana?</div>
+      <div class="write-area" style="min-height:40px;"></div>
+    </div>
+    <div class="ref-box">
+      <div class="rq">2. Além do "Coopera Atende", que outro agente faria diferença para minha equipe ou para os associados?</div>
+      <div class="write-area" style="min-height:40px;"></div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>IA Generativa na Cooperativa · Integração de Novos Colaboradores · Microsoft Copilot</span>
+    <span>Página 3 / 3</span>
+  </div>
+</div>
+
+</body>
+</html>
